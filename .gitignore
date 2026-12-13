@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.user
+*.suo
+*.log
+.env
+TestResults/

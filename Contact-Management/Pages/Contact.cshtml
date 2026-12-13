@@ -1,0 +1,42 @@
+@page
+@model ContactModel
+
+<h1>Contact Us</h1>
+
+<form method="post" class="mt-4">
+    <div class="row">
+        <div class="col-md-4">
+        
+            <div class="form-group">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">E-Mail</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+          
+            <div class="form-group">
+                <label asp-for="Message"></label>
+                <textarea asp-for="Message" class="form-control"></textarea>
+                <span asp-validation-for="Message" class="text-danger"></span>
+            </div>
+
+            
+            <div class="form-group">
+                <input type="submit" value="Submit" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (Model.ShowConfirmation)
+{
+    <div class="alert alert-success mt-4">
+        Thank you for your message @Model.Name (@Model.Email): @Model.Message
+    </div>
+}                                                                                               

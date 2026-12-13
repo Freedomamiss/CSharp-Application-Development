@@ -1,0 +1,34 @@
+@page
+@model lab_11_aballinger1.Pages.Courses.IndexModel
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h2>Courses</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Description</th>
+            <th>Professor</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var course in Model.Courses)
+    {
+        <tr>
+            <td>@course.Description</td>
+            <td>@course.Professor.FirstName @course.Professor.LastName</td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@course.CourseId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@course.CourseId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@course.CourseId">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a asp-page="./Create">Create New Course</a>

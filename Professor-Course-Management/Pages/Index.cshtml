@@ -1,0 +1,11 @@
+﻿@page
+@model lab_11_aballinger1.Pages.IndexModel
+
+<h2>Professors</h2>
+
+<ul>
+@foreach (var professor in Model.Professors)
+{
+    <li>@professor.FirstName @professor.LastName</li>
+}
+</ul>

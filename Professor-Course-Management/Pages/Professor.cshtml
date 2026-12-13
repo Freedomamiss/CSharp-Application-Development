@@ -1,0 +1,21 @@
+@page
+@model ProfessorModel
+
+<h2>Select a Professor</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label for="professorSelect">Professor</label>
+        <select id="professorSelect" asp-for="SelectedProfessor" asp-items="Model.ProfessorsList" class="form-control">
+            <option value="">-- Select a professor --</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+@if (TempData["SelectedProfessorMessage"] != null)
+{
+    <div>
+        <h3>@TempData["SelectedProfessorMessage"]</h3>
+    </div>
+}
